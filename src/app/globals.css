@@ -1,26 +1,97 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * =============================================================================
+ * DESIGN TOKENS — PROVISIONAL
+ * The Figma file (DVvMu6iSh2Dze2kB7NNzYm) could not be inspected from the build
+ * environment, so these values are a placeholder layer, NOT the approved brand.
+ * Replace them with the Figma colour/type/spacing styles once extracted
+ * (DECISIONS.md D-01). Components use only these semantic names, so swapping
+ * values here re-themes the whole app.
+ * =============================================================================
+ */
+@theme {
+  /* Brand */
+  --color-brand-50: #eef4ff;
+  --color-brand-100: #dbe6fe;
+  --color-brand-200: #bfd3fe;
+  --color-brand-300: #93b4fd;
+  --color-brand-400: #608bfa;
+  --color-brand-500: #3b65f5;
+  --color-brand-600: #2547ea;
+  --color-brand-700: #1d36d7;
+  --color-brand-800: #1e2fae;
+  --color-brand-900: #1e2d89;
+
+  /* Warm accent (human, friendly highlights — use sparingly) */
+  --color-accent-100: #ffeedd;
+  --color-accent-500: #f59f4c;
+  --color-accent-700: #b4621a;
+
+  /* Text */
+  --color-ink: #111827;
+  --color-ink-muted: #4b5563;
+  --color-ink-subtle: #6b7280;
+  --color-ink-inverse: #ffffff;
+
+  /* Surfaces & borders */
+  --color-canvas: #f7f8fb;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f1f3f8;
+  --color-line: #e3e6ee;
+  --color-line-strong: #c9cedb;
+
+  /* Status (each has a strong + soft pair; strong passes AA on white, ink passes AA on soft) */
+  --color-success: #15803d;
+  --color-success-soft: #dcfce7;
+  --color-warning: #b45309;
+  --color-warning-soft: #fef3c7;
+  --color-danger: #c62828;
+  --color-danger-soft: #fde8e8;
+  --color-info: #1d4ed8;
+  --color-info-soft: #dbeafe;
+
+  /* Focus ring */
+  --color-focus: #3b65f5;
+
+  /* Typography */
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* Elevation */
+  --shadow-card: 0 1px 2px rgb(17 24 39 / 0.04), 0 1px 3px rgb(17 24 39 / 0.06);
+  --shadow-overlay: 0 10px 30px rgb(17 24 39 / 0.12), 0 2px 6px rgb(17 24 39 / 0.08);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
