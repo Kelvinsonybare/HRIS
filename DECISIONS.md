@@ -12,7 +12,10 @@ Status: **Open** · **Provisional** (working assumption, needs approval) · **Co
 | D-02 | Logo and static brand assets. | **Open** | Placeholder "HR / HRIS" wordmark in `src/components/shell/brand-mark.tsx`. Need the exact asset exported from Figma into `public/brand/`. |
 | D-03 | Product name, tagline and landing page copy. | **Open** | Landing page at `/` is a placeholder. Need: product name, tagline, primary CTA (self-serve sign-up vs request a demo), whether pricing is shown, contact details. |
 | D-04 | Does Figma contain a landing page frame and the Sign In / Dashboard frames? | **Open** | Will be checked once Figma access is available. If no landing frame exists, one will be designed from the tokens and flagged provisional. |
-| D-05 | Full field list of the Organization Information frame (`1500:7002`): primary phone, country, logo? | **Provisional** | `organizations` table includes the brief's visible fields plus `primary_phone`, `country` and `logo_path` as nullable columns. Remove any the Figma frame does not show. |
+| D-05 | Full field list of the Organization Information frame (`1500:7002`). | **Confirmed from Figma** | Frame shows: Company Type, Company Start Date, Number of Branches, Primary + Secondary Phone, Company Email, Country (select), State, City, Company Vision and Company Mission (separate), Company Website, HQ Address, Branch Addresses (multiple, shown as chips), Upload Company Logo, Submit. Schema already covers all of these; branch addresses map to `locations`. |
+
+| D-17 | The Figma file also has pages for Recruiting, Loan, KPO, Employee Engagement Survey, SREP, Bank Accounts and Roles & permissions. | **Open** | Recruiting and payroll-like features are outside the MVP (brief §2). Confirm which of these pages, if any, belong in the MVP. "Roles and permission" will be used as the reference for D-07. |
+| D-18 | Figma visual style seen so far: dark navy primary buttons and stepper, blue chips, outlined fields with floating labels, Roboto-style type. | **Provisional** | Exact values to be pulled from Figma variables/styles next and replace `globals.css` tokens. |
 
 ## Access & roles
 
