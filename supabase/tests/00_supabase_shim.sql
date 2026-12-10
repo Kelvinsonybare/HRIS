@@ -15,8 +15,10 @@ $$;
 grant usage on schema public, auth to anon, authenticated, service_role;
 grant execute on function auth.uid() to anon, authenticated, service_role;
 
--- Supabase grants table privileges broadly and relies on RLS; mirror that so
--- the tests prove the policies (not missing grants) are what protects data.
-alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
-alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
+-- Older Supabase projects grant table privileges broadly and rely on RLS; newer
+-- ones can leave new tables unexposed. Grant `anon` broadly (so the tests prove
+-- our revokes) but give `authenticated` nothing by default (so the tests prove
+-- migration 0004's explicit grants are enough for the app to work).
+alter default privileges in schema public grant all on tables to anon, service_role;
+alter default privileges in schema public grant all on sequences to anon, service_role;
 alter default privileges in schema public grant all on functions to anon, authenticated, service_role;
