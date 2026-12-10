@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AuthHeading } from "../auth-heading";
 import { ResetPasswordForm } from "./reset-password-form";
 
 export const metadata: Metadata = { title: "Choose a new password" };
@@ -6,8 +7,7 @@ export const metadata: Metadata = { title: "Choose a new password" };
 export default function ResetPasswordPage() {
   return (
     <>
-      <h1 className="text-ink text-2xl font-bold">Choose a new password</h1>
-      <p className="text-ink-muted mt-1 mb-8 text-sm">You&apos;ll stay signed in after saving it.</p>
+      <AuthHeading title="Choose a new password">You&apos;ll stay signed in after saving it.</AuthHeading>
       <ResetPasswordForm />
     </>
   );

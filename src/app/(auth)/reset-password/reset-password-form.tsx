@@ -27,7 +27,7 @@ export function ResetPasswordForm() {
         <Field label="Type it again" required error={state.fieldErrors?.confirmPassword}>
           {(p) => <PasswordInput {...p} name="confirmPassword" autoComplete="new-password" />}
         </Field>
-        <SubmitButton className="w-full" size="lg" pendingLabel="Saving…">
+        <SubmitButton className="w-full" size="lg" shape="pill" pendingLabel="Saving…">
           Save new password
         </SubmitButton>
       </form>
