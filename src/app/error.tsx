@@ -3,7 +3,9 @@
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 
-export default function ErrorPage({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
+// A full reload recovers from errors that a re-render can't, such as a page
+// left open while a new version of the site was deployed.
+export default function ErrorPage({ error }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {
     // Hook for production error monitoring (DECISIONS.md D-11).
     console.error(error);
@@ -17,7 +19,7 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
           Your saved work is safe. Try again, and if it keeps happening, contact your HR administrator.
         </p>
         {error.digest && <p className="text-ink-subtle mt-2 font-mono text-xs">Reference: {error.digest}</p>}
-        <Button className="mt-6" onClick={reset}>
+        <Button className="mt-6" onClick={() => window.location.reload()}>
           Try again
         </Button>
       </div>
