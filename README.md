@@ -4,6 +4,8 @@ A secure, responsive web application for organization setup and employee
 lifecycle management: organization structure, employee records, onboarding,
 leave, training, compensation records, documents and grade/promotion history.
 
+**Live (development):** https://hris-seven-navy.vercel.app
+
 **Status:** Phase 1 foundation. See `docs/IMPLEMENTATION_PLAN.md` for progress
 and `DECISIONS.md` for open questions. The product brief is `docs/BUILD_BRIEF.md`.
 

@@ -77,7 +77,8 @@ with a report: files changed, functionality, tests run, blockers, decisions.
 - [x] **1b:** sign-up, sign-in, email confirmation (`/auth/confirm`), forgot/reset password, sign-out — wired to Supabase Auth; browser-tested against the dev project with non-existent accounts
 - [ ] 1b follow-up: full sign-up → confirm → sign-in walkthrough with a real inbox (needs project-team email or custom SMTP, D-12)
 - [x] Supabase dev project created, migrations applied and verified, email confirmation on
-- [ ] Supabase staging project, Vercel staging deploy, env vars (D-13)
+- [x] Vercel deployment from `main` with Supabase env vars — https://hris-seven-navy.vercel.app
+- [ ] Supabase staging project + Vercel staging environment (D-13)
 - [ ] CI: lint, typecheck, unit + DB tests on every push
 
 ### Phase 2 — Organization configuration
