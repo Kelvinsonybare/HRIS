@@ -93,6 +93,22 @@ export async function signUp(_prev: FormState, fd: FormData): Promise<FormState>
     },
   });
   if (error) {
+    if (error.code === "email_address_invalid") {
+      return {
+        status: "error",
+        fieldErrors: { email: "We can't send email to this address. Check it, or use a different one." },
+        values,
+      };
+    }
+    if (error.code === "email_address_not_authorized") {
+      // Supabase's built-in test email only delivers to the project's team (DECISIONS.md D-12).
+      return {
+        status: "error",
+        message:
+          "We can't send a confirmation email to this address yet. HRIS is in early testing, so sign-up is limited to approved addresses.",
+        values,
+      };
+    }
     if (error.code === "weak_password" || error.code === "validation_failed") {
       return { status: "error", fieldErrors: { password: friendlyAuthError("weak_password", error.message) }, values };
     }
