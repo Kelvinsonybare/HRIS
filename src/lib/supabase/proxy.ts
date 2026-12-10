@@ -39,5 +39,15 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
+  // Signed-in people don't need the sign-in screens (reset-password stays open: it uses the recovery session).
+  if (signedIn && SIGNED_OUT_ONLY.has(request.nextUrl.pathname)) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/dashboard";
+    url.search = "";
+    return NextResponse.redirect(url);
+  }
+
   return response;
 }
+
+const SIGNED_OUT_ONLY = new Set(["/sign-in", "/sign-up", "/forgot-password"]);

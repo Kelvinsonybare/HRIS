@@ -36,11 +36,15 @@ Status: **Open** · **Provisional** (working assumption, needs approval) · **Co
 | ID | Question | Status | Current handling |
 |----|----------|--------|------------------|
 | D-11 | Error monitoring and uptime provider (e.g. Sentry, Better Stack). | **Open** | `src/app/error.tsx` logs to console; hook point marked. |
-| D-12 | Transactional email provider for invitations / resets / notifications. | **Open** | Supabase Auth's built-in mail is fine for development only. |
+| D-12 | Transactional email provider for invitations / resets / notifications. | **Open** | Supabase's built-in email is for testing only: it sends **only to members of the Supabase project team** and a few emails per hour. Before real users sign up, set up custom SMTP (e.g. Resend, Postmark, Amazon SES) under Authentication → Emails → SMTP. |
 | D-13 | Supabase projects for dev / staging / production, and Vercel project. | **In progress** | Dev project created (ref `rbvgnyapbytnqcgdeczg`); app connects with the publishable key from `.env.local`. Migrations 0001–0002 applied via SQL Editor on 2026-12-10 and verified (all tables present, anonymous access denied). Confirm email is on. Staging, production and Vercel still to create. |
 | D-14 | Data residency / hosting region (Nigerian data protection — brief §16). | **Open** | Needs legal input before production. |
 | D-15 | Supabase local config format: the CLI offers a newer "experimental stack" (`config.jsonc`). | **Confirmed** | Using the default `supabase init` output; not switched. |
 | D-16 | Email verification required before sign-in. | **Confirmed** (brief §2) | `enable_confirmations: true` in `supabase/config.jsonc`; must also be enabled in each hosted project. |
+
+| D-22 | Password policy. | **Provisional** | Minimum 10 characters, maximum 72, no forced symbols/numbers (length over complexity, NIST SP 800-63B); show/hide toggle instead of a confirm field on sign-up. Enforced in the app; set the same minimum in Supabase → Authentication → Providers → Email. |
+| D-23 | Email link format. | **Provisional** | `/auth/confirm` accepts both Supabase's default PKCE `code` links and `token_hash` links. Default links only work in the browser where sign-up started; switching the email templates to `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=…` makes them work on any device. |
+| D-24 | Sign-in screen design. | **Provisional** | The Figma Sign In frame could not be inspected (D-21). Built with the setup-screen tokens: navy side panel with a plain-language product statement (no claims or metrics), form on the right; single column on mobile. Compare with the Figma frame when available. |
 
 ## Business rules (do not invent — brief §8, §9)
 

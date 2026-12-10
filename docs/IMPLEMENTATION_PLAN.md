@@ -32,7 +32,7 @@ with a report: files changed, functionality, tests run, blockers, decisions.
 |-------|-----|-------|--------|
 | `/` landing | public | 2 | placeholder |
 | `/privacy`, `/terms` | public | 2 | — |
-| `/sign-in`, `/sign-up`, `/forgot-password`, `/reset-password`, `/auth/callback` | public | 1b | placeholder (sign-in) |
+| `/sign-in`, `/sign-up`, `/forgot-password`, `/reset-password`, `/auth/confirm` | public | 1b | done |
 | `/create-organization` | signed in, no org | 2 | placeholder |
 | `/setup` (Account settings → Organization information → Entities & departments) | owner, HR admin | 2 | — |
 | `/dashboard` | all members | 1 shell / 4 widgets | shell + empty state |
@@ -74,7 +74,8 @@ with a report: files changed, functionality, tests run, blockers, decisions.
 - [x] App shell (sidebar, header, mobile drawer, skip link, breadcrumbs), role-filtered navigation
 - [x] Error and 404 pages
 - [ ] Remaining components: table with pagination, tabs, modal, toast, date field, file uploader (built as first needed in Phase 2–3)
-- [ ] **1b:** sign-up, sign-in, email verification, forgot/reset password screens wired to Supabase Auth
+- [x] **1b:** sign-up, sign-in, email confirmation (`/auth/confirm`), forgot/reset password, sign-out — wired to Supabase Auth; browser-tested against the dev project with non-existent accounts
+- [ ] 1b follow-up: full sign-up → confirm → sign-in walkthrough with a real inbox (needs project-team email or custom SMTP, D-12)
 - [x] Supabase dev project created, migrations applied and verified, email confirmation on
 - [ ] Supabase staging project, Vercel staging deploy, env vars (D-13)
 - [ ] CI: lint, typecheck, unit + DB tests on every push

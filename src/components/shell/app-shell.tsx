@@ -2,8 +2,16 @@ import type { ReactNode } from "react";
 import { BrandMark } from "./brand-mark";
 import { MobileNav, SidebarNav } from "./sidebar-nav";
 import { ROLE_LABELS, type Role } from "@/lib/auth/roles";
+import { LogOut } from "lucide-react";
+import { signOut } from "@/app/(auth)/actions";
 
-export type ShellUser = { email: string | null; organizationName: string; role: Role };
+export type ShellUser = {
+  email: string | null;
+  organizationName: string;
+  role: Role;
+  /** Design preview with demo data: hides actions that would touch a real session. */
+  preview?: boolean;
+};
 
 /** Signed-in layout: sidebar on desktop, drawer on mobile, header with org + user. */
 export function AppShell({ user, children }: { user: ShellUser; children: ReactNode }) {
@@ -38,6 +46,18 @@ export function AppShell({ user, children }: { user: ShellUser; children: ReactN
             >
               {initial}
             </span>
+            {!user.preview && (
+              <form action={signOut}>
+                <button
+                  type="submit"
+                  className="text-ink-muted hover:bg-surface-muted hover:text-ink flex h-9 items-center gap-1.5 rounded-md px-2.5 text-sm font-medium"
+                >
+                  <LogOut aria-hidden className="size-4" />
+                  <span className="hidden sm:inline">Sign out</span>
+                  <span className="sr-only sm:hidden">Sign out</span>
+                </button>
+              </form>
+            )}
           </div>
         </header>
         <main id="main" className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8">

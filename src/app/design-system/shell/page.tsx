@@ -24,7 +24,9 @@ async function Preview({ searchParams }: { searchParams: PageProps<"/design-syst
   const raw = (await searchParams).role;
   const role = isRole(raw) ? raw : "hr_admin";
   return (
-    <AppShell user={{ email: "demo.user@example.test", organizationName: "Demo Organization (sample)", role }}>
+    <AppShell
+      user={{ email: "demo.user@example.test", organizationName: "Demo Organization (sample)", role, preview: true }}
+    >
       <PageHeader
         title="Dashboard"
         description="Preview of the signed-in layout with sample data."
