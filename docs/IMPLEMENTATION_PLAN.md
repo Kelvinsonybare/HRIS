@@ -30,8 +30,8 @@ with a report: files changed, functionality, tests run, blockers, decisions.
 
 | Route | Who | Phase | Status |
 |-------|-----|-------|--------|
-| `/` landing | public | 2 | placeholder |
-| `/privacy`, `/terms` | public | 2 | — |
+| `/` landing | public (signed-in → dashboard) | 2 | done (copy provisional) |
+| `/privacy`, `/terms` | public | 2 | drafts pending legal text |
 | `/sign-in`, `/sign-up`, `/forgot-password`, `/reset-password`, `/auth/confirm` | public | 1b | done |
 | `/create-organization` | signed in, no org | 2 | placeholder |
 | `/setup` (Account settings → Organization information → Entities & departments) | owner, HR admin | 2 | — |
@@ -82,7 +82,7 @@ with a report: files changed, functionality, tests run, blockers, decisions.
 - [ ] CI: lint, typecheck, unit + DB tests on every push
 
 ### Phase 2 — Organization configuration
-- [ ] Creative landing page (brief §12A) — needs D-03
+- [x] Creative landing page (brief §12A) — built with provisional copy (D-03); draft `/privacy` and `/terms` (D-25)
 - [ ] Create organization → setup stepper with save-and-resume
 - [ ] Locations, entities, departments, grades, compensation elements CRUD
 - [ ] Members & invitations

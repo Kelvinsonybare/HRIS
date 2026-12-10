@@ -39,7 +39,7 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  // Signed-in people don't need the sign-in screens (reset-password stays open: it uses the recovery session).
+  // Signed-in people don't need the landing or sign-in screens (reset-password stays open: it uses the recovery session).
   if (signedIn && SIGNED_OUT_ONLY.has(request.nextUrl.pathname)) {
     const url = request.nextUrl.clone();
     url.pathname = "/dashboard";
@@ -50,4 +50,5 @@ export async function updateSession(request: NextRequest) {
   return response;
 }
 
-const SIGNED_OUT_ONLY = new Set(["/sign-in", "/sign-up", "/forgot-password"]);
+// The landing page is for visitors; signed-in people go straight to their workspace (brief §4).
+const SIGNED_OUT_ONLY = new Set(["/", "/sign-in", "/sign-up", "/forgot-password"]);
