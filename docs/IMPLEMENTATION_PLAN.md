@@ -75,7 +75,8 @@ with a report: files changed, functionality, tests run, blockers, decisions.
 - [x] Error and 404 pages
 - [ ] Remaining components: table with pagination, tabs, modal, toast, date field, file uploader (built as first needed in Phase 2–3)
 - [ ] **1b:** sign-up, sign-in, email verification, forgot/reset password screens wired to Supabase Auth
-- [ ] Supabase dev/staging projects, Vercel staging deploy, env vars (D-13)
+- [x] Supabase dev project created, migrations applied and verified, email confirmation on
+- [ ] Supabase staging project, Vercel staging deploy, env vars (D-13)
 - [ ] CI: lint, typecheck, unit + DB tests on every push
 
 ### Phase 2 — Organization configuration

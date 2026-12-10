@@ -33,7 +33,7 @@ Status: **Open** · **Provisional** (working assumption, needs approval) · **Co
 |----|----------|--------|------------------|
 | D-11 | Error monitoring and uptime provider (e.g. Sentry, Better Stack). | **Open** | `src/app/error.tsx` logs to console; hook point marked. |
 | D-12 | Transactional email provider for invitations / resets / notifications. | **Open** | Supabase Auth's built-in mail is fine for development only. |
-| D-13 | Supabase projects for dev / staging / production, and Vercel project. | **In progress** | Dev project created (ref `rbvgnyapbytnqcgdeczg`); app connects with the publishable key from `.env.local`. Migrations to be applied. Staging, production and Vercel still to create. Hosted project currently auto-confirms emails: turn on **Confirm email** (D-16). |
+| D-13 | Supabase projects for dev / staging / production, and Vercel project. | **In progress** | Dev project created (ref `rbvgnyapbytnqcgdeczg`); app connects with the publishable key from `.env.local`. Migrations 0001–0002 applied via SQL Editor on 2026-12-10 and verified (all tables present, anonymous access denied). Confirm email is on. Staging, production and Vercel still to create. |
 | D-14 | Data residency / hosting region (Nigerian data protection — brief §16). | **Open** | Needs legal input before production. |
 | D-15 | Supabase local config format: the CLI offers a newer "experimental stack" (`config.jsonc`). | **Confirmed** | Using the default `supabase init` output; not switched. |
 | D-16 | Email verification required before sign-in. | **Confirmed** (brief §2) | `enable_confirmations: true` in `supabase/config.jsonc`; must also be enabled in each hosted project. |
