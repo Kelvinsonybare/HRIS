@@ -40,6 +40,17 @@ pnpm exec supabase db push        # apply to the linked hosted project
 
 In each hosted project, enable **Confirm email** under Authentication → Providers → Email.
 
+## Deploying (Vercel)
+
+1. Import this GitHub repository in Vercel (framework: Next.js, defaults are fine).
+2. Add environment variables `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+   (and later `NEXT_PUBLIC_SITE_URL` once a custom domain exists).
+3. In Supabase → Authentication → URL Configuration, set **Site URL** to the deployed address and add
+   `https://<your-app>.vercel.app/**` and `http://localhost:3000/**` to **Redirect URLs**, otherwise
+   confirmation and reset emails will not return to the app.
+
+Every push to `main` redeploys production; other branches get preview deployments.
+
 ## Scripts
 
 | Command | What it does |
