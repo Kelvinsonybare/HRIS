@@ -10,16 +10,21 @@ import { Field } from "@/components/ui/field";
 import { Checkbox, Input, Select, Textarea } from "@/components/ui/input";
 import { PageHeader } from "@/components/ui/page-header";
 import { Stepper } from "@/components/ui/stepper";
+import { Tag } from "@/components/ui/tag";
 
 const swatches = [
-  ["brand-600", "bg-brand-600"],
+  ["brand-600 · #162838", "bg-brand-600"],
   ["brand-50", "bg-brand-50"],
-  ["accent-500", "bg-accent-500"],
-  ["ink", "bg-ink"],
-  ["ink-muted", "bg-ink-muted"],
-  ["canvas", "bg-canvas"],
-  ["surface-muted", "bg-surface-muted"],
-  ["line", "bg-line"],
+  ["accent-500 · #4a9dff", "bg-accent-500"],
+  ["accent-700 · #1f6fd1", "bg-accent-700"],
+  ["accent-100 · #e8f2ff", "bg-accent-100"],
+  ["ink · #000000", "bg-ink"],
+  ["ink-muted · #6b6b6b", "bg-ink-muted"],
+  ["ink-subtle · #757474", "bg-ink-subtle"],
+  ["surface-muted · #f8f8f8", "bg-surface-muted"],
+  ["line · #e3e3e3", "bg-line"],
+  ["line-strong · #8a8f94", "bg-line-strong"],
+  ["disabled · #babfc4", "bg-disabled"],
   ["success", "bg-success"],
   ["warning", "bg-warning"],
   ["danger", "bg-danger"],
@@ -28,13 +33,14 @@ const swatches = [
 
 export function Gallery() {
   const [loading, setLoading] = useState(false);
+  const [branches, setBranches] = useState(["Sample branch A", "Sample branch B", "Sample branch C"]);
   return (
     <div className="space-y-8">
       <PageHeader
         title="Design system"
-        description="Provisional tokens and components. Values will be replaced with the Figma styles once extracted."
+        description="Tokens and components derived from the Figma setup screens. Status colours are still provisional."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Design system" }]}
-        actions={<Badge tone="warning">Provisional — not approved brand</Badge>}
+        actions={<Badge tone="warning">Awaiting design approval</Badge>}
       />
 
       <Card>
@@ -83,9 +89,15 @@ export function Gallery() {
           <Stepper
             current={2}
             steps={[
-              { label: "Account settings", href: "#" },
-              { label: "Organization information" },
-              { label: "Entities & departments" },
+              { label: "Account Settings", description: "Configure standards used in your organization", href: "#" },
+              {
+                label: "Organization Information",
+                description: "Organization information to get the system up and running",
+              },
+              {
+                label: "Entities & Departments",
+                description: "Configure entities and departments in your organization",
+              },
             ]}
           />
         </CardBody>
@@ -116,6 +128,14 @@ export function Gallery() {
           <Field label="Vision and mission" className="sm:col-span-2">
             {(p) => <Textarea placeholder="What your organization stands for" {...p} />}
           </Field>
+          <div className="flex flex-wrap gap-2 sm:col-span-2" aria-label="Branch addresses (sample)">
+            {branches.map((b) => (
+              <Tag key={b} label={b} onRemove={() => setBranches((xs) => xs.filter((x) => x !== b))} />
+            ))}
+          </div>
+          <div className="border-line-strong bg-surface-muted text-ink-muted grid h-20 place-items-center rounded-md border border-dashed sm:col-span-2">
+            Upload Company Logo
+          </div>
           <Checkbox id="ack" label="I have read and accept the employee handbook" />
         </CardBody>
       </Card>

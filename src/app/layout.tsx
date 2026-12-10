@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Roboto } from "next/font/google";
 import "./globals.css";
 
-// PROVISIONAL typeface — replace with the Figma text styles (DECISIONS.md D-01).
-const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"] });
+// Roboto-style type in the Figma render; exact family to confirm (DECISIONS.md D-19).
+const roboto = Roboto({ variable: "--font-roboto", subsets: ["latin"], weight: ["400", "500", "700"] });
 
 export const metadata: Metadata = {
   title: { default: "HRIS", template: "%s · HRIS" },
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${jakarta.variable} h-full`}>
+    <html lang="en" className={`${roboto.variable} h-full`}>
       <body className="min-h-full">{children}</body>
     </html>
   );

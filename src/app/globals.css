@@ -2,71 +2,78 @@
 
 /*
  * =============================================================================
- * DESIGN TOKENS — PROVISIONAL
- * The Figma file (DVvMu6iSh2Dze2kB7NNzYm) could not be inspected from the build
- * environment, so these values are a placeholder layer, NOT the approved brand.
- * Replace them with the Figma colour/type/spacing styles once extracted
- * (DECISIONS.md D-01). Components use only these semantic names, so swapping
- * values here re-themes the whole app.
+ * DESIGN TOKENS
+ * Source: Figma file DVvMu6iSh2Dze2kB7NNzYm, frame 1500:7002 (Organization
+ * Information). The file defines no colour variables, so values were sampled
+ * from Figma's own render of the frame (2026-12-10). See DECISIONS.md D-01/D-19.
+ *
+ *   [figma]    measured from the design
+ *   [a11y]     closest value to the design that meets WCAG 2.2 AA (design value fails)
+ *   [derived]  tint/shade generated from a measured colour
+ *   [prov]     not shown in the design yet — provisional, needs approval
+ *
+ * Components use only these semantic names; changing a value here re-themes the app.
  * =============================================================================
  */
 @theme {
-  /* Brand */
-  --color-brand-50: #eef4ff;
-  --color-brand-100: #dbe6fe;
-  --color-brand-200: #bfd3fe;
-  --color-brand-300: #93b4fd;
-  --color-brand-400: #608bfa;
-  --color-brand-500: #3b65f5;
-  --color-brand-600: #2547ea;
-  --color-brand-700: #1d36d7;
-  --color-brand-800: #1e2fae;
-  --color-brand-900: #1e2d89;
+  /* Brand — dark navy (primary buttons, completed/current steps) */
+  --color-brand-50: #eef1f4; /* [derived] */
+  --color-brand-100: #dde3e9; /* [derived] */
+  --color-brand-200: #bcc6d0; /* [derived] */
+  --color-brand-300: #8e9cab; /* [derived] */
+  --color-brand-400: #5d6e80; /* [derived] */
+  --color-brand-500: #344351; /* [derived] */
+  --color-brand-600: #162838; /* [figma] primary */
+  --color-brand-700: #101e2b; /* [derived] hover */
+  --color-brand-800: #0b151f; /* [derived] pressed */
+  --color-brand-900: #060c12; /* [derived] */
 
-  /* Warm accent (human, friendly highlights — use sparingly) */
-  --color-accent-100: #ffeedd;
-  --color-accent-500: #f59f4c;
-  --color-accent-700: #b4621a;
+  /* Accent — bright blue (chips, focused fields) */
+  --color-accent-100: #e8f2ff; /* [figma] focus glow / light fill */
+  --color-accent-300: #a5ceff; /* [figma] focused border glow */
+  --color-accent-500: #4a9dff; /* [figma] chip fill — decorative only, never behind/as text */
+  --color-accent-700: #1f6fd1; /* [a11y] chip fill with white text, links, icons (4.9:1) */
 
   /* Text */
-  --color-ink: #111827;
-  --color-ink-muted: #4b5563;
-  --color-ink-subtle: #6b7280;
-  --color-ink-inverse: #ffffff;
+  --color-ink: #000000; /* [figma] headings, input text */
+  --color-ink-muted: #6b6b6b; /* [figma] secondary text (5.3:1) */
+  --color-ink-subtle: #757474; /* [figma] helper text, placeholders (4.7:1) */
+  --color-ink-inverse: #ffffff; /* [figma] */
 
   /* Surfaces & borders */
-  --color-canvas: #f7f8fb;
-  --color-surface: #ffffff;
-  --color-surface-muted: #f1f3f8;
-  --color-line: #e3e6ee;
-  --color-line-strong: #c9cedb;
+  --color-canvas: #ffffff; /* [figma] page background */
+  --color-surface: #ffffff; /* [figma] */
+  --color-surface-muted: #f8f8f8; /* [figma] upload area */
+  --color-line: #e3e3e3; /* [figma] dividers, upcoming stepper line */
+  --color-line-strong: #8a8f94; /* [a11y] input borders; Figma #b8b8b8 is 2:1, needs 3:1 */
+  --color-disabled: #babfc4; /* [figma] upcoming step marker */
 
-  /* Status (each has a strong + soft pair; strong passes AA on white, ink passes AA on soft) */
-  --color-success: #15803d;
-  --color-success-soft: #dcfce7;
-  --color-warning: #b45309;
-  --color-warning-soft: #fef3c7;
-  --color-danger: #c62828;
-  --color-danger-soft: #fde8e8;
-  --color-info: #1d4ed8;
-  --color-info-soft: #dbeafe;
+  /* Status — not in the design yet */
+  --color-success: #15803d; /* [prov] */
+  --color-success-soft: #dcfce7; /* [prov] */
+  --color-warning: #b45309; /* [prov] */
+  --color-warning-soft: #fef3c7; /* [prov] */
+  --color-danger: #c62828; /* [prov] */
+  --color-danger-soft: #fde8e8; /* [prov] */
+  --color-info: #1f6fd1; /* [derived] = accent-700 */
+  --color-info-soft: #e8f2ff; /* [figma] = accent-100 */
 
-  /* Focus ring */
-  --color-focus: #3b65f5;
+  /* Focus ring — Figma's #4a9dff is 2.8:1; rings need 3:1 */
+  --color-focus: #1f6fd1; /* [a11y] */
 
-  /* Typography */
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  /* Typography — Roboto-style in the render; confirm the exact family in Figma (D-19) */
+  --font-sans: var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Radii */
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
+  /* Radii — Figma fields, buttons and chips use ~4px corners */
+  --radius-sm: 4px; /* [figma] */
+  --radius-md: 4px; /* [figma] */
+  --radius-lg: 8px; /* [prov] cards */
+  --radius-xl: 12px; /* [prov] */
 
-  /* Elevation */
-  --shadow-card: 0 1px 2px rgb(17 24 39 / 0.04), 0 1px 3px rgb(17 24 39 / 0.06);
-  --shadow-overlay: 0 10px 30px rgb(17 24 39 / 0.12), 0 2px 6px rgb(17 24 39 / 0.08);
+  /* Elevation — the setup frame is flat; used for cards and overlays only */
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.04), 0 1px 3px rgb(0 0 0 / 0.06); /* [prov] */
+  --shadow-overlay: 0 10px 30px rgb(0 0 0 / 0.12), 0 2px 6px rgb(0 0 0 / 0.08); /* [prov] */
 }
 
 @layer base {

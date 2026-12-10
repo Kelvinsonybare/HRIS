@@ -3,22 +3,22 @@ import { cn } from "@/lib/cn";
 
 const control =
   "w-full rounded-md border border-line-strong bg-surface px-3 text-sm text-ink placeholder:text-ink-subtle " +
-  "transition-colors hover:border-ink-subtle focus-visible:border-brand-500 focus-visible:outline-2 " +
-  "focus-visible:outline-offset-0 disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-ink-subtle " +
-  "aria-invalid:border-danger aria-invalid:focus-visible:outline-danger";
+  "transition-colors hover:border-ink focus-visible:border-focus focus-visible:outline-none " +
+  "focus-visible:ring-1 focus-visible:ring-focus disabled:cursor-not-allowed disabled:bg-surface-muted " +
+  "disabled:text-ink-subtle aria-invalid:border-danger aria-invalid:ring-danger";
 
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(function Input(
   { className, ...props },
   ref,
 ) {
-  return <input ref={ref} className={cn(control, "h-10", className)} {...props} />;
+  return <input ref={ref} className={cn(control, "h-11", className)} {...props} />;
 });
 
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<HTMLTextAreaElement>>(function Textarea(
   { className, rows = 4, ...props },
   ref,
 ) {
-  return <textarea ref={ref} rows={rows} className={cn(control, "py-2", className)} {...props} />;
+  return <textarea ref={ref} rows={rows} className={cn(control, "py-3", className)} {...props} />;
 });
 
 export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSelectElement>>(function Select(
@@ -26,7 +26,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSel
   ref,
 ) {
   return (
-    <select ref={ref} className={cn(control, "h-10 pr-8", className)} {...props}>
+    <select ref={ref} className={cn(control, "h-11 pr-8", className)} {...props}>
       {children}
     </select>
   );

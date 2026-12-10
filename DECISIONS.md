@@ -8,14 +8,18 @@ Status: **Open** · **Provisional** (working assumption, needs approval) · **Co
 
 | ID | Question | Status | Current handling |
 |----|----------|--------|------------------|
-| D-01 | Design tokens (colours, typography, spacing, radii, shadows) from Figma `DVvMu6iSh2Dze2kB7NNzYm`. | **Provisional** | Figma was not accessible from the build environment (no Figma connection). `src/app/globals.css` holds a clearly labelled placeholder token layer (blue brand, warm accent, Plus Jakarta Sans). Swap values once Figma styles are extracted. **Not the approved brand.** |
+| D-01 | Design tokens from Figma `DVvMu6iSh2Dze2kB7NNzYm`. | **Derived from Figma — needs approval** | The file defines no colour variables. Colours were sampled from Figma's own render of frame `1500:7002` on 2026-12-10: navy `#162838` (primary), blue `#4a9dff` (chips/focus), `#f8f8f8` (upload area), white page, greys `#6b6b6b` / `#757474` / `#e3e3e3` / `#babfc4`, 4px corners. Each token in `src/app/globals.css` is tagged [figma], [a11y], [derived] or [prov]. Status colours (success/warning/danger) are not in the design and remain provisional. Exact hex values should be confirmed in Figma Dev Mode. |
 | D-02 | Logo and static brand assets. | **Open** | Placeholder "HR / HRIS" wordmark in `src/components/shell/brand-mark.tsx`. Need the exact asset exported from Figma into `public/brand/`. |
 | D-03 | Product name, tagline and landing page copy. | **Open** | Landing page at `/` is a placeholder. Need: product name, tagline, primary CTA (self-serve sign-up vs request a demo), whether pricing is shown, contact details. |
 | D-04 | Does Figma contain a landing page frame and the Sign In / Dashboard frames? | **Open** | Will be checked once Figma access is available. If no landing frame exists, one will be designed from the tokens and flagged provisional. |
 | D-05 | Full field list of the Organization Information frame (`1500:7002`). | **Confirmed from Figma** | Frame shows: Company Type, Company Start Date, Number of Branches, Primary + Secondary Phone, Company Email, Country (select), State, City, Company Vision and Company Mission (separate), Company Website, HQ Address, Branch Addresses (multiple, shown as chips), Upload Company Logo, Submit. Schema already covers all of these; branch addresses map to `locations`. |
 
 | D-17 | The Figma file also has pages for Recruiting, Loan, KPO, Employee Engagement Survey, SREP, Bank Accounts and Roles & permissions. | **Open** | Recruiting and payroll-like features are outside the MVP (brief §2). Confirm which of these pages, if any, belong in the MVP. "Roles and permission" will be used as the reference for D-07. |
-| D-18 | Figma visual style seen so far: dark navy primary buttons and stepper, blue chips, outlined fields with floating labels, Roboto-style type. | **Provisional** | Exact values to be pulled from Figma variables/styles next and replace `globals.css` tokens. |
+| D-18 | Figma visual style. | **Applied** | Navy filled buttons with uppercase labels, outlined fields with the label on the top border, stepper with title + description under each marker, removable blue chips. Implemented in `src/components/ui/*`; preview at `/design-system`. |
+
+| D-19 | Typeface. | **Open** | The render looks like Roboto (Material-style); the app now uses Roboto. Confirm the family and text styles (sizes/weights) in Figma. |
+| D-20 | Accessibility adjustments to Figma colours (WCAG 2.2 AA, brief §17). | **Provisional — designer to approve** | White text on chip `#4a9dff` is 2.8:1 → chips use `#1f6fd1` (4.9:1). Input borders `#b8b8b8` are 2:1 (need 3:1) → `#8a8f94`. Focus ring `#4a9dff` is 2.8:1 → `#1f6fd1`. Field labels `#9a9a9a`-ish and upcoming step titles `#b8b8b8` fail 4.5:1 → `#757474`. Upcoming step marker `#babfc4` kept as in Figma (the step text and screen-reader text carry the meaning). |
+| D-21 | Figma MCP usage limit. | **Open** | The Figma Starter plan allows very few AI tool calls per month; the limit was reached on 2026-12-10. Further screen-by-screen inspection needs either a paid Figma plan or exported frames/specs from the designer. |
 
 ## Access & roles
 
