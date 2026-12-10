@@ -28,44 +28,46 @@ with a report: files changed, functionality, tests run, blockers, decisions.
 
 ## Route map
 
-| Route | Who | Phase | Status |
-|-------|-----|-------|--------|
-| `/` landing | public (signed-in → dashboard) | 2 | done (copy provisional) |
-| `/privacy`, `/terms` | public | 2 | drafts pending legal text |
-| `/sign-in`, `/sign-up`, `/forgot-password`, `/reset-password`, `/auth/confirm` | public | 1b | done |
-| `/create-organization` | signed in, no org | 2 | placeholder |
-| `/setup` (Account settings → Organization information → Entities & departments) | owner, HR admin | 2 | — |
-| `/dashboard` | all members | 1 shell / 4 widgets | shell + empty state |
-| `/organization/settings`, `/profile`, `/locations`, `/entities`, `/departments`, `/grades`, `/compensation-elements` | owner, HR admin (read: members) | 2 | — |
-| `/employees`, `/employees/new`, `/employees/[id]/*` | HR; managers (team); employee (self) | 3 | — |
-| `/onboarding/[token]` | invited employee | 3 | — |
-| `/leave`, `/leave/requests`, `/leave/approvals` | employees, managers, HR | 4 | — |
-| `/training`, `/career/grade-promotion` | HR | 4 | — |
-| `/admin/users`, `/admin/roles`, `/admin/audit-log` | owner (audit: + HR admin) | 2–4 | — |
-| `/design-system`, `/design-system/shell` | internal review (noindex) | 1 | done |
+| Route                                                                                                                | Who                                  | Phase               | Status                    |
+| -------------------------------------------------------------------------------------------------------------------- | ------------------------------------ | ------------------- | ------------------------- |
+| `/` landing                                                                                                          | public (signed-in → dashboard)       | 2                   | done (copy provisional)   |
+| `/privacy`, `/terms`                                                                                                 | public                               | 2                   | drafts pending legal text |
+| `/sign-in`, `/sign-up`, `/forgot-password`, `/reset-password`, `/auth/confirm`                                       | public                               | 1b                  | done                      |
+| `/create-organization`                                                                                               | signed in, no org                    | 2                   | placeholder               |
+| `/setup` (Account settings → Organization information → Entities & departments)                                      | owner, HR admin                      | 2                   | —                         |
+| `/dashboard`                                                                                                         | all members                          | 1 shell / 4 widgets | shell + empty state       |
+| `/organization/settings`, `/profile`, `/locations`, `/entities`, `/departments`, `/grades`, `/compensation-elements` | owner, HR admin (read: members)      | 2                   | —                         |
+| `/employees`, `/employees/new`, `/employees/[id]/*`                                                                  | HR; managers (team); employee (self) | 3                   | —                         |
+| `/onboarding/[token]`                                                                                                | invited employee                     | 3                   | —                         |
+| `/leave`, `/leave/requests`, `/leave/approvals`                                                                      | employees, managers, HR              | 4                   | —                         |
+| `/training`, `/career/grade-promotion`                                                                               | HR                                   | 4                   | —                         |
+| `/admin/users`, `/admin/roles`, `/admin/audit-log`                                                                   | owner (audit: + HR admin)            | 2–4                 | —                         |
+| `/design-system`, `/design-system/shell`                                                                             | internal review (noindex)            | 1                   | done                      |
 
 ## Schema plan
 
-| Table | Migration | Status |
-|-------|-----------|--------|
-| organizations, organization_members, organization_invitations, audit_events | `…0001_tenancy_rbac_audit` | done, tested |
-| locations, entities, departments, employee_grades, compensation_elements | `…0002_organization_structure` | done, tested |
-| employees, employee_contacts (next of kin / emergency / dependants), education_records, employment_history | Phase 3 | — |
-| onboarding_invitations, onboarding_submissions | Phase 3 | — |
-| employee_documents (+ private storage bucket + policies), policies, policy_acknowledgements | Phase 3 | — |
-| employee_compensation (effective-dated, append-only) | Phase 4 | — |
-| leave_types, leave_ledger, leave_requests, leave_decisions | Phase 4 (after B-01) | — |
-| training_categories, training_records, training_participants | Phase 4 | — |
-| promotion_records | Phase 4 | — |
+| Table                                                                                                      | Migration                      | Status       |
+| ---------------------------------------------------------------------------------------------------------- | ------------------------------ | ------------ |
+| organizations, organization_members, organization_invitations, audit_events                                | `…0001_tenancy_rbac_audit`     | done, tested |
+| locations, entities, departments, employee_grades, compensation_elements                                   | `…0002_organization_structure` | done, tested |
+| employees, employee_contacts (next of kin / emergency / dependants), education_records, employment_history | Phase 3                        | —            |
+| onboarding_invitations, onboarding_submissions                                                             | Phase 3                        | —            |
+| employee_documents (+ private storage bucket + policies), policies, policy_acknowledgements                | Phase 3                        | —            |
+| employee_compensation (effective-dated, append-only)                                                       | Phase 4                        | —            |
+| leave_types, leave_ledger, leave_requests, leave_decisions                                                 | Phase 4 (after B-01)           | —            |
+| training_categories, training_records, training_participants                                               | Phase 4                        | —            |
+| promotion_records                                                                                          | Phase 4                        | —            |
 
 ## Checklist
 
 ### Phase 0 — Inspect and plan
+
 - [x] Inspect workspace (empty — new project) and tooling
 - [ ] Inspect Figma frames, extract tokens/assets — **blocked: no Figma access (D-01)**
 - [x] `DECISIONS.md`, route map, schema plan, this checklist
 
 ### Phase 1 — Foundation
+
 - [x] Next.js + TypeScript + Tailwind + ESLint + Prettier
 - [x] Supabase config, migrations for tenancy/RBAC/audit and org structure
 - [x] RLS test harness (`pnpm test:db`, 23 checks) and unit tests (`pnpm test`)
@@ -82,10 +84,12 @@ with a report: files changed, functionality, tests run, blockers, decisions.
 - [ ] CI: lint, typecheck, unit + DB tests on every push
 
 ### Phase 2 — Organization configuration
+
 - [x] Creative landing page (brief §12A) — built with provisional copy (D-03); draft `/privacy` and `/terms` (D-25)
-- [ ] Create organization → setup stepper with save-and-resume
+- [x] Create organization → setup stepper with save-and-resume (Account Settings, Organization Information, Entities & Departments; provisional details in D-27; logo upload still to do)
 - [ ] Locations, entities, departments, grades, compensation elements CRUD
 - [ ] Members & invitations
 
 ### Phases 3–5
+
 See brief §18.

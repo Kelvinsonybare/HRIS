@@ -47,8 +47,8 @@ export const NAV_GROUPS: NavGroup[] = [
   {
     label: "Organization",
     items: [
-      { label: "Structure", href: "/organization/entities", icon: Building2, permission: "org.structure.manage" },
-      { label: "Settings", href: "/organization/settings", icon: Settings, permission: "org.settings.manage" },
+      { label: "Structure", href: "/setup/structure", icon: Building2, permission: "org.structure.manage" },
+      { label: "Settings", href: "/setup/account", icon: Settings, permission: "org.settings.manage" },
     ],
   },
   {

@@ -40,6 +40,8 @@ pnpm exec supabase db reset       # apply migrations locally
 pnpm exec supabase db push        # apply to the linked hosted project
 ```
 
+Without the CLI, open each new file in `supabase/migrations` in date order and run it in the Supabase dashboard's **SQL Editor**. Run each file once.
+
 In each hosted project, enable **Confirm email** under Authentication → Providers → Email.
 
 ## Deploying (Vercel)
@@ -55,13 +57,13 @@ Every push to `main` redeploys production; other branches get preview deployment
 
 ## Scripts
 
-| Command | What it does |
-|---------|--------------|
-| `pnpm dev` / `pnpm build` / `pnpm start` | Run, build, serve |
-| `pnpm lint` / `pnpm typecheck` | ESLint / TypeScript |
-| `pnpm test` | Unit tests (roles, navigation, route protection) |
-| `pnpm test:db` | Applies all migrations to a throwaway PostgreSQL and runs the tenant-isolation / RBAC / audit tests |
-| `pnpm check` | lint + typecheck + unit tests |
+| Command                                  | What it does                                                                                        |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `pnpm dev` / `pnpm build` / `pnpm start` | Run, build, serve                                                                                   |
+| `pnpm lint` / `pnpm typecheck`           | ESLint / TypeScript                                                                                 |
+| `pnpm test`                              | Unit tests (roles, navigation, route protection)                                                    |
+| `pnpm test:db`                           | Applies all migrations to a throwaway PostgreSQL and runs the tenant-isolation / RBAC / audit tests |
+| `pnpm check`                             | lint + typecheck + unit tests                                                                       |
 
 ## Project layout
 
