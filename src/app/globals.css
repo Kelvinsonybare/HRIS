@@ -15,6 +15,12 @@
  * Components use only these semantic names; changing a value here re-themes the app.
  * =============================================================================
  */
+/* Inlined so the utility reads --font-anton where page.tsx defines it, not on :root.
+   Landing-page display face (not in Figma; provisional, D-26). */
+@theme inline {
+  --font-display: var(--font-anton), Impact, "Arial Narrow", sans-serif;
+}
+
 @theme {
   /* Brand — dark navy (primary buttons, completed/current steps) */
   --color-brand-50: #eef1f4; /* [derived] */
